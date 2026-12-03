@@ -177,19 +177,19 @@ export function ExploreMapPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <form onSubmit={handleSearchLocation} className="flex items-center gap-2">
-            <div className="relative">
+        <div className="flex w-full lg:w-auto flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
+          <form onSubmit={handleSearchLocation} className="flex flex-1 sm:flex-initial items-center gap-2">
+            <div className="relative flex-1 sm:flex-initial">
               <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
               <input
                 type="text"
                 value={locationQuery}
                 onChange={(e) => setLocationQuery(e.target.value)}
                 placeholder="Search landmark or address..."
-                className="cp-input w-56 pl-9"
+                className="cp-input w-full sm:w-56 pl-9"
               />
             </div>
-            <button type="submit" disabled={searchingLocation} className="cp-btn-secondary">
+            <button type="submit" disabled={searchingLocation} className="cp-btn-secondary shrink-0">
               {searchingLocation ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Locate'}
             </button>
           </form>
@@ -198,7 +198,7 @@ export function ExploreMapPage() {
             type="button"
             onClick={handleUseMyLocation}
             disabled={geoLoading}
-            className="cp-btn-primary"
+            className="cp-btn-primary w-full sm:w-auto"
           >
             <Navigation className="h-4 w-4" />
             {geoLoading ? 'Locating...' : 'My Location'}
@@ -213,14 +213,14 @@ export function ExploreMapPage() {
       )}
 
       {/* Filters & Overlays */}
-      <div className="cp-card flex flex-col gap-3 p-4">
-        <div className="flex flex-wrap items-center gap-1.5">
+      <div className="cp-card flex flex-col gap-3 p-3 sm:p-4">
+        <div className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto pb-1 sm:overflow-visible sm:pb-0">
           {PLACE_CATEGORIES.map((cat) => (
             <button
               key={cat.id}
               type="button"
               onClick={() => setCategory(cat.id)}
-              className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+              className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                 category === cat.id
                   ? 'bg-brand-600 text-white'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'

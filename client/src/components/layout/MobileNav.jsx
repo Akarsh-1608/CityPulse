@@ -1,12 +1,27 @@
+import { useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import { X, Activity } from 'lucide-react';
 import { NAV_ITEMS } from './navItems';
 
 export function MobileNav({ open, onClose }) {
+  useEffect(() => {
+    if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose?.();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open, onClose]);
+
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex lg:hidden">
+    <div className="fixed inset-0 z-50 flex lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
       <div
         className="fixed inset-0 bg-slate-950/50 backdrop-blur-[2px]"
         onClick={onClose}

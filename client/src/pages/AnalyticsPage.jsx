@@ -211,10 +211,10 @@ export function AnalyticsPage() {
               Overlay another city&apos;s historical temperature curve against {selectedCity.name}
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex w-full sm:w-auto flex-col sm:flex-row items-stretch sm:items-center gap-2">
             <CitySearchInput
               placeholder="Compare history with city..."
-              className="w-64"
+              className="w-full sm:w-64"
               onSelect={setCompareCity}
             />
             {compareCity && (
@@ -390,7 +390,7 @@ export function AnalyticsPage() {
               {seasonalData.length === 0 ? (
                 <p className="text-xs text-slate-500">Select a 6M or 1Y window for seasonal analysis.</p>
               ) : (
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {seasonalData.map((s) => (
                     <div
                       key={s.season}

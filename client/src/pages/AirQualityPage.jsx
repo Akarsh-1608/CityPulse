@@ -37,7 +37,7 @@ export function AirQualityPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
             Air Quality &amp; Atmospheric Health — {selectedCity.name}
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -61,8 +61,8 @@ export function AirQualityPage() {
                 </span>
                 <Badge tone="neutral">Live Snapshot</Badge>
               </div>
-              <div className="mt-2 flex items-baseline gap-3">
-                <span className="text-5xl font-bold text-slate-900 dark:text-slate-100">
+              <div className="mt-2 flex flex-wrap items-baseline gap-2 sm:gap-3">
+                <span className="text-3xl sm:text-5xl font-bold text-slate-900 dark:text-slate-100">
                   {usAqi !== null ? usAqi : 'Unavailable'}
                 </span>
                 <span className="text-sm text-slate-500">US AQI</span>

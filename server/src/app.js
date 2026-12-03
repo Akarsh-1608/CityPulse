@@ -16,14 +16,30 @@ export function createApp() {
   app.set('trust proxy', 1);
   app.use(helmet());
 
-  const allowedOrigins = env.clientUrl.split(',').map((o) => o.trim());
+  const allowedOrigins = env.clientUrl
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
+
+  const isOriginAllowed = (origin) => {
+    if (!origin) return true;
+    if (allowedOrigins.includes('*')) return true;
+    return allowedOrigins.some((pattern) => {
+      if (pattern.includes('*')) {
+        const escaped = pattern.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*');
+        return new RegExp(`^${escaped}$`).test(origin);
+      }
+      return pattern === origin;
+    });
+  };
+
   app.use(
     cors({
       origin: (origin, callback) => {
-        if (!origin || allowedOrigins.includes('*') || allowedOrigins.includes(origin)) {
+        if (!env.isProd || isOriginAllowed(origin)) {
           return callback(null, true);
         }
-        return callback(null, true);
+        return callback(new Error(`CORS origin not allowed: ${origin}`));
       },
       credentials: true,
     })
@@ -34,6 +50,14 @@ export function createApp() {
   if (env.nodeEnv !== 'test') {
     app.use(morgan('dev'));
   }
+
+  app.get('/', (_req, res) => {
+    res.json({
+      success: true,
+      service: 'CityPulse API',
+      health: '/api/health',
+    });
+  });
 
   app.get('/api/health', (_req, res) => {
     res.json({

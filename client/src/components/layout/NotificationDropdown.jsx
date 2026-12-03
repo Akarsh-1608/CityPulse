@@ -36,7 +36,7 @@ export function NotificationDropdown() {
       </button>
 
       {open && (
-        <div className="cp-card absolute right-0 z-40 mt-2 w-80 overflow-hidden shadow-xl">
+        <div className="cp-card fixed left-4 right-4 top-16 z-40 mt-1 sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-80 overflow-hidden shadow-xl">
           <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 px-4 py-2.5">
             <span className="text-xs font-semibold text-slate-900 dark:text-slate-100">
               Notifications

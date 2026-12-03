@@ -97,7 +97,7 @@ export function WeatherPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
             Weather Intelligence — {selectedCity.name}
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -242,11 +242,11 @@ export function WeatherPage() {
           </div>
         }
       >
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
+        <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
+          <table className="w-full min-w-[640px] text-left text-xs">
             <thead>
               <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
-                <th className="py-2.5 pr-4 font-medium">Date</th>
+                <th className="sticky left-0 z-10 bg-white dark:bg-slate-900 py-2.5 pr-4 font-medium">Date</th>
                 <th className="py-2.5 pr-4 font-medium">Condition</th>
                 <th className="py-2.5 pr-4 font-medium">Low / High</th>
                 <th className="py-2.5 pr-4 font-medium">Rain Prob.</th>
@@ -258,7 +258,7 @@ export function WeatherPage() {
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {upcomingDays.map(({ d, i }) => (
                 <tr key={d} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
-                  <td className="py-2.5 pr-4 font-medium text-slate-900 dark:text-slate-100">
+                  <td className="sticky left-0 z-10 bg-white dark:bg-slate-900 py-2.5 pr-4 font-medium text-slate-900 dark:text-slate-100">
                     {formatShortDay(d)}
                   </td>
                   <td className="py-2.5 pr-4">

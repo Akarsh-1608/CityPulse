@@ -147,10 +147,10 @@ export function AIAssistantPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex w-full sm:w-auto flex-col sm:flex-row items-stretch sm:items-center gap-2">
           <CitySearchInput
             placeholder="Optional 2nd city to compare..."
-            className="w-60"
+            className="w-full sm:w-60"
             onSelect={setCompareCity}
           />
           {compareCity && (
@@ -196,7 +196,7 @@ export function AIAssistantPage() {
           ) : conversations.length === 0 ? (
             <p className="text-xs text-slate-500">No saved conversations yet. Ask a question to start one.</p>
           ) : (
-            <div className="space-y-1.5 max-h-[420px] overflow-y-auto">
+            <div className="space-y-1.5 max-h-44 lg:max-h-[420px] overflow-y-auto">
               {conversations.map((conv) => (
                 <div
                   key={conv._id}
@@ -229,7 +229,7 @@ export function AIAssistantPage() {
         </Card>
 
         {/* Chat Area */}
-        <Card className="lg:col-span-3 flex flex-col" bodyClassName="flex flex-col h-[560px]">
+        <Card className="lg:col-span-3 flex flex-col" bodyClassName="flex flex-col h-[calc(100vh-19rem)] min-h-[380px] max-h-[600px] sm:h-[560px]">
           <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
             <Badge tone="brand">
               <Sparkles className="h-3 w-3" /> Active context: {selectedCity.name}
@@ -312,10 +312,11 @@ export function AIAssistantPage() {
             <button
               type="submit"
               disabled={!input.trim() || sending || !status.configured}
-              className="cp-btn-primary"
+              className="cp-btn-primary shrink-0 px-3 sm:px-4"
+              aria-label="Send message"
             >
               <Send className="h-4 w-4" />
-              Send
+              <span className="hidden sm:inline">Send</span>
             </button>
           </form>
         </Card>

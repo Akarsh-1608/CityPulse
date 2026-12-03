@@ -219,13 +219,13 @@ export function ComparisonPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex w-full sm:w-auto flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
           <input
             type="text"
             value={comparisonName}
             onChange={(e) => setComparisonName(e.target.value)}
             placeholder="Comparison title (optional)"
-            className="cp-input w-48"
+            className="cp-input w-full sm:w-48"
           />
           <button
             type="button"
@@ -322,11 +322,11 @@ export function ComparisonPage() {
             description="Reset the AQI filter or add more cities to compare."
           />
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
+          <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
+            <table className="w-full min-w-[760px] text-left text-xs">
               <thead>
                 <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
-                  <th className="py-2.5 pr-4 font-medium">City</th>
+                  <th className="sticky left-0 z-10 bg-white dark:bg-slate-900 py-2.5 pr-4 font-medium">City</th>
                   <th className="py-2.5 pr-4 font-medium">Condition</th>
                   <th className="py-2.5 pr-4 font-medium">Temp</th>
                   <th className="py-2.5 pr-4 font-medium">Feels Like</th>
@@ -343,7 +343,7 @@ export function ComparisonPage() {
                   const aqiCat = getAqiCategory(r.usAqi);
                   return (
                     <tr key={`${r.city.name}-${r.city.latitude}`}>
-                      <td className="py-3 pr-4 font-semibold text-slate-900 dark:text-slate-100">
+                      <td className="sticky left-0 z-10 bg-white dark:bg-slate-900 py-3 pr-4 font-semibold text-slate-900 dark:text-slate-100">
                         {r.city.name}
                         <span className="block text-[11px] font-normal text-slate-400">
                           {r.city.country}

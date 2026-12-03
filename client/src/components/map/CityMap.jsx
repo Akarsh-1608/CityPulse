@@ -43,7 +43,7 @@ export function CityMap({
   const mapCenter = [center.latitude, center.longitude];
 
   return (
-    <div className="relative h-[520px] w-full overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
+    <div className="relative h-[340px] sm:h-[440px] lg:h-[520px] w-full overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
       <MapContainer center={mapCenter} zoom={13} className="h-full w-full" scrollWheelZoom>
         <RecenterMap center={mapCenter} />
         <TileLayer
@@ -110,7 +110,7 @@ export function CityMap({
 
       {/* Weather & AQI Map Overlays */}
       {(showWeatherOverlay || showAqiOverlay) && (
-        <div className="pointer-events-none absolute right-3 top-3 z-[400] flex flex-col gap-2">
+        <div className="pointer-events-none absolute right-2 top-2 sm:right-3 sm:top-3 z-[400] flex max-w-[175px] sm:max-w-xs flex-col gap-1.5 sm:gap-2">
           {showWeatherOverlay && weatherSummary && (
             <div className="pointer-events-auto rounded-lg border border-slate-200/90 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 px-3 py-2 text-xs shadow-md backdrop-blur">
               <span className="block text-[10px] font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">

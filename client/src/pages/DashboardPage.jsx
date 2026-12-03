@@ -136,7 +136,7 @@ export function DashboardPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
               {selectedCity.name}
             </h1>
             {selectedCity.country && <Badge tone="brand">{selectedCity.country}</Badge>}
@@ -222,7 +222,7 @@ export function DashboardPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 p-4 sm:min-w-[240px]">
+            <div className="grid grid-cols-2 gap-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 p-4 w-full sm:w-auto sm:min-w-[240px]">
               <div>
                 <span className="flex items-center gap-1 text-[11px] uppercase tracking-wider text-slate-400">
                   <Sunrise className="h-3.5 w-3.5 text-amber-500" /> Sunrise

@@ -172,21 +172,31 @@ npm run build
 ```
 This outputs static assets to `client/dist/`.
 
-### Deploying Frontend (Vercel / Netlify / Cloudflare Pages)
-- Set build command: `npm run build --workspace=client`
-- Set publish directory: `client/dist`
-- Set environment variable: `VITE_API_BASE_URL=https://your-backend-domain.com/api`
+### Deploying Backend on Render
+You can deploy automatically using the included [`render.yaml`](render.yaml) Blueprint or manually as a **Web Service**:
+1. Connect your GitHub repository in Render (`New +` → `Web Service` or `Blueprint`).
+2. Configure the service settings:
+   - **Root Directory**: `server`
+   - **Build Command**: `npm install --omit=dev`
+   - **Start Command**: `npm start`
+   - **Health Check Path**: `/api/health`
+3. Add environment variables in Render Dashboard:
+   - `NODE_ENV=production`
+   - `MONGODB_URI=<your MongoDB Atlas URI>` (ensure MongoDB Atlas Network Access allows `0.0.0.0/0` or Render outbound IPs)
+   - `JWT_SECRET=<64-char random secret>`
+   - `CLIENT_URL=https://your-vercel-app.vercel.app,https://*.vercel.app`
+   - Optional: `OPENAI_API_KEY`, `OPENAI_MODEL=gpt-4o-mini`, `REDIS_URL`, `SMTP_*`
+4. Verify your deployed API at `https://<your-render-service>.onrender.com/api/health`.
 
-### Deploying Backend (Render / Railway / Fly.io / VPS)
-- Set root/start command: `npm run start --workspace=server`
-- Configure required environment variables:
-  - `NODE_ENV=production`
-  - `PORT=5000` (or platform-injected port)
-  - `MONGODB_URI=<your MongoDB Atlas URI>`
-  - `JWT_SECRET=<64-char cryptographic random string>`
-  - `CLIENT_URL=<https://your-frontend-domain.com>`
-  - Optional: `OPENAI_API_KEY`, `REDIS_URL`, `SMTP_*`
-- Verify deployment health via `GET /api/health`.
+### Deploying Frontend on Vercel
+[`client/vercel.json`](client/vercel.json) is preconfigured with SPA rewrites so React Router routes never 404 on refresh:
+1. Import the repository in Vercel (`Add New` → `Project`).
+2. Set **Root Directory** to `client` (Framework Preset: `Vite`).
+   - **Build Command**: `npm run build`
+   - **Output Directory**: `dist`
+3. Add environment variable in Vercel:
+   - `VITE_API_BASE_URL=https://<your-render-service>.onrender.com/api`
+4. Deploy and copy your Vercel production URL back into `CLIENT_URL` on Render if you didn't use a wildcard.
 
 ---
 

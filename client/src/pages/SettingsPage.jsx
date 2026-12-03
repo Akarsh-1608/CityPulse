@@ -98,12 +98,12 @@ export function SettingsPage() {
 
         <Card title="Units &amp; Appearance" subtitle="Customize how telemetry is rendered across CityPulse">
           <div className="space-y-5 text-xs">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="font-semibold text-slate-900 dark:text-slate-100">Color Theme</p>
                 <p className="text-slate-500">Switch between light and dark interface</p>
               </div>
-              <div className="flex gap-1.5">
+              <div className="flex flex-wrap gap-1.5">
                 <button
                   type="button"
                   onClick={() => {
@@ -127,12 +127,12 @@ export function SettingsPage() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t border-slate-100 dark:border-slate-800 pt-4">
               <div>
                 <p className="font-semibold text-slate-900 dark:text-slate-100">Temperature Scale</p>
                 <p className="text-slate-500">Celsius (°C) or Fahrenheit (°F)</p>
               </div>
-              <div className="flex gap-1.5">
+              <div className="flex flex-wrap gap-1.5">
                 {['C', 'F'].map((u) => (
                   <button
                     key={u}
@@ -148,12 +148,12 @@ export function SettingsPage() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t border-slate-100 dark:border-slate-800 pt-4">
               <div>
                 <p className="font-semibold text-slate-900 dark:text-slate-100">Measurement System</p>
                 <p className="text-slate-500">Wind, distance, pressure, and rainfall units</p>
               </div>
-              <div className="flex gap-1.5">
+              <div className="flex flex-wrap gap-1.5">
                 {[
                   { id: 'metric', label: 'Metric (km/h, mm)' },
                   { id: 'imperial', label: 'Imperial (mph, in)' },
